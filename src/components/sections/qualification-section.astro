@@ -3,63 +3,111 @@ import Accordion from "../ui/accordion.astro";
 ---
 
 <section>
-    <div class="2xl:max-w-[1680px] px-4 md:px-6 xl:px-8 mx-auto w-full flex relative">
-        <div class="flex flex-col w-full border-t border-gray-400">
-            <Accordion leftLabel="01" title="Work Experience" contentClass="max-w-full">
-                <ul class="">
-                    {[
-                        "Freelance Frontend Developer at HEALTHMED-IC (May, 2026)",
-                        "Freelance UI/UX Designer and Frontend Developer at PT Sari Alam Sukabumi (Feb - May, 2026)",
-                        "Frelance Wordpress Developer at Compgineer (Jan, 2026)",
-                        "Wordpress Developer Intern at Nusa Putra Global (Feb - July, 2025)",
-                    ].map((item, i) => (
-                        <li class="py-1">{item}</li>
-                    ))}
-                </ul>
-            </Accordion>
-            <Accordion leftLabel="02" title="Certifications">
-                <p>Oracle Database Associate / Software Engineer Associate / Junior Public Speaker</p>
-            </Accordion>
-            <Accordion leftLabel="03" title="Technical Skills" contentClass="max-w-full">
-                <ul class="max-w-xl">
-                    {[
-                        "Proficient in various frontend and full-stack web libraries and frameworks including: NextJs, and Astro.Js",
-                        "Experienced with using frontend styling libraries such as: Tailwind CSS, SCSS, ShadCN, and Bootstrap",
-                        "Able to use Git as version control system both using GitHub Desktop and Git CLI",
-                        "Able to implement UI design into functioning and pixel-perfect web system",
-                        "Familiar with various frontend design patterns such as: singleton, proxy, observer, mixin, middleware, factory, view transition, PRPL, preload, and prefetch",
-                    ].map((item) => (
-                        <li class="py-1">{item}</li>
-                    ))}
-                </ul>
-            </Accordion>
-            <Accordion leftLabel="04" title="Soft Skills" contentClass="max-w-full">
-                <ul>
-                    {[
-                        "Able to identify problems and break vague requirements into shippable, prioritized work",
-                        "Able to communicate technical work in writing, including documentation and web content for a development agency",
-                        "Able to present and defend technical work to non-technical and academic audiences",
-                        "Able to collaborate in a team using shared version control, code review, and agreed conventions",
-                        "Able to work under deadline pressure while maintaining code quality and scope discipline",
-                    ].map((item) => (
-                        <li class="py-1">{item}</li>
-                    ))}
-                </ul>
-            </Accordion>
-        </div>
+  <div class="2xl:max-w-[1680px] px-4 md:px-6 xl:px-8 mx-auto w-full flex relative">
+    <div class="flex flex-col w-full border-t border-gray-400">
+      <Accordion
+        leftLabel="01"
+        title="Work Experience"
+        contentClass="max-w-full"
+      >
+        <ul class="max-w-xl">
+          {[
+            "Frontend Developer Intern at Urbansolv. — Bandung, Indonesia (Sep 2026 - Present)",
+            "WordPress Developer Intern at PT Nusa Putra Global — Sukabumi, Indonesia (Feb 2025 - Jul 2025)",
+          ].map((item) => (
+            <li class="py-1">{item}</li>
+          ))}
+        </ul>
+      </Accordion>
+
+      <Accordion
+        leftLabel="02"
+        title="Education"
+        contentClass="max-w-full"
+      >
+        <ul class="max-w-xl">
+          {[
+            "Bachelor in Computer Science at Nusa Putra University — GPA 3.71 (Sep 2022 - Aug 2026)",
+            "Relevant Coursework: Software Engineering, Human-Computer Interaction, Software Design, Platform-Based Programming, Algorithms and Data Structures, Object-Oriented Programming",
+          ].map((item) => (
+            <li class="py-1">{item}</li>
+          ))}
+        </ul>
+      </Accordion>
+
+      <Accordion
+        leftLabel="03"
+        title="Certifications"
+        contentClass="max-w-full"
+      >
+        <ul class="max-w-xl">
+          {[
+            "IT Specialist in Software Development from Certiport (Oct 2026) — Core Programming Concepts, Software Development Principles, Object-Oriented Programming, Web Applications, and Databases",
+          ].map((item) => (
+            <li class="py-1">{item}</li>
+          ))}
+        </ul>
+      </Accordion>
+
+      <Accordion
+        leftLabel="04"
+        title="Awards"
+        contentClass="max-w-full"
+      >
+        <ul class="max-w-xl">
+          {[
+            "Hoax-Free Election Hackathon (UNESCO & Nakara Foundation) 2023 — Awarded 2nd Place",
+            "Bangkit 2024 Batch 7 — Selected as Best Cohort Capstone Project Presenter",
+          ].map((item) => (
+            <li class="py-1">{item}</li>
+          ))}
+        </ul>
+      </Accordion>
+
+      <Accordion
+        leftLabel="05"
+        title="Technical Skills"
+        contentClass="max-w-full"
+      >
+        <ul class="max-w-xl">
+          {[
+            "Frontend & UI: React.js, Next.js, Astro, TypeScript, Tailwind CSS, GSAP, Three.js, WordPress, and Elementor",
+            "Data & GIS: Web GIS, MQTT, and Neon Database",
+            "Experienced in building GIS and smart-building dashboards, multi-app web ecosystems, and real-time web applications",
+            "Able to translate high-fidelity UI/UX designs into responsive, accessible, pixel-accurate web interfaces",
+            "Experienced with technical SEO, schema markup, and web performance optimization",
+          ].map((item) => (
+            <li class="py-1">{item}</li>
+          ))}
+        </ul>
+      </Accordion>
+
+      <Accordion leftLabel="06" title="Soft Skills" contentClass="max-w-full">
+        <ul class="max-w-xl">
+          {[
+            "Fluent in English for technical communication, documentation, and cross-functional collaboration",
+            "Experienced in coordinating with backend, sysops, and cross-functional teams to integrate APIs and ship scalable platforms",
+            "Able to present and defend technical work clearly to technical and non-technical audiences",
+            "Able to align website functionality and branding with stakeholder requirements to improve accessibility and user experience",
+          ].map((item) => (
+            <li class="py-1">{item}</li>
+          ))}
+        </ul>
+      </Accordion>
     </div>
+  </div>
 </section>
 
 <script>
-    const qlfCards = document.querySelectorAll("[data-qlf-card]");
+  const qlfCards = document.querySelectorAll("[data-qlf-card]");
 
-    qlfCards.forEach((el) => {
-        const qlfCardBtn = el.querySelector("[data-qlf-button]");
-        if (!qlfCardBtn) return;
+  qlfCards.forEach((el) => {
+    const qlfCardBtn = el.querySelector("[data-qlf-button]");
+    if (!qlfCardBtn) return;
 
-        qlfCardBtn.addEventListener("click", () => {
-            const isExpanded = el.getAttribute("data-expanded") === "true";
-            el.setAttribute("data-expanded", String(!isExpanded));
-        });
+    qlfCardBtn.addEventListener("click", () => {
+      const isExpanded = el.getAttribute("data-expanded") === "true";
+      el.setAttribute("data-expanded", String(!isExpanded));
     });
+  });
 </script>

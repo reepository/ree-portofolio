@@ -1,59 +1,70 @@
 <section id="about-section" class="bg-[#FAFAFA] pt-21.5 pb-10 xl:pt-25">
-    <div class="2xl:max-w-[1680px] px-4 md:px-6 xl:px-8 mx-auto w-full flex flex-col gap-16 relative">
-        <div class="flex flex-col xl:grid xl:grid-cols-16 gap-5 relative z-10 flex-1">
-            <div class="col-span-3">
-                <span data-hover-scramble data-original-text="About" data-target-text="About" class="font-pixels text-xl text-gray-400 tracking-tight font-medium">
-                    About
-                </span>
-            </div>
+  <div class="2xl:max-w-[1680px] px-4 md:px-6 xl:px-8 mx-auto w-full flex flex-col gap-16 relative">
+    <div class="flex flex-col xl:grid xl:grid-cols-16 gap-5 relative z-10 flex-1">
+      <div class="col-span-3">
+        <span
+          data-hover-scramble
+          data-original-text="About"
+          data-target-text="About"
+          class="font-pixels text-xl text-gray-400 tracking-tight font-medium"
+        >
+          About
+        </span>
+      </div>
 
-            <div class="col-span-9 col-start-8 row-start-1 space-y-4">
-                <h2 id="about-title" class="sticky top-0 text-2xl md:text-3xl xl:text-5xl 2xl:text-6xl leading-9 md:leading-11 xl:leading-16 2xl:leading-18 tracking-tighter font-medium text-blue-950">
-                    Bahri is a Frontend Developer with a strong foundation in Website Development and hands-on experience building scalable, accessible web applications using React.js, Next.js, Astro,
-                    and WordPress.
-                </h2>
-            </div>
-        </div>
+      <div class="col-span-9 col-start-8 row-start-1 space-y-4">
+        <h2
+          id="about-title"
+          class="sticky top-0 text-2xl md:text-3xl xl:text-5xl leading-9 md:leading-11 xl:leading-14 2xl:leading-18 tracking-tighter font-medium text-blue-950"
+        >
+          Bahri is a Frontend Developer specializing in scalable, accessible web
+          applications built with React.js, Next.js, Astro, and WordPress.
+          Experienced in shipping multi-app ecosystems, GIS and smart-building
+          dashboards, and performance-optimized web platforms in
+          cross-functional teams.
+        </h2>
+      </div>
     </div>
+  </div>
 </section>
 
 <script>
-    import { gsap, SplitText } from "@/libs/gsap";
+  import { gsap, SplitText } from "@/libs/gsap";
 
-    function initAnimation() {
-        const sectionContainer = document.querySelector("#about-section");
-        const sectionTitle = document.querySelector("#about-title");
+  function initAnimation() {
+    const sectionContainer = document.querySelector("#about-section");
+    const sectionTitle = document.querySelector("#about-title");
 
-        const mm = gsap.matchMedia();
-        mm.add("(min-width:1280px)", () => {
-            const sectionTitleSplit = new SplitText(sectionTitle, {
-                type: "words",
-                wordsClass: "opacity-10",
-            });
+    const mm = gsap.matchMedia();
+    mm.add("(min-width:1280px)", () => {
+      const sectionTitleSplit = new SplitText(sectionTitle, {
+        type: "words",
+        wordsClass: "opacity-10",
+      });
 
-            const tl = gsap.timeline({
-                scrollTrigger: {
-                    trigger: sectionContainer,
-                    start: "top top",
-                    toggleActions: "play none none none",
-                    end: 2400,
-                    pin: true,
-                    scrub: true,
-                    invalidateOnRefresh: true,
-                },
-            });
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionContainer,
+          start: "top top",
+          toggleActions: "play none none none",
+          end: 2400,
+          pin: true,
+          scrub: true,
+          invalidateOnRefresh: true,
+        },
+      });
 
-            tl.to(
-                sectionTitleSplit.words,
-                {
-                    opacity: 1,
-                    stagger: 0.1,
-                    ease: "none",
-                },
-                0.1,
-            );
-        });
-    }
+      tl.to(
+        sectionTitleSplit.words,
+        {
+          opacity: 1,
+          stagger: 0.1,
+          ease: "none",
+        },
+        0.1,
+      );
+    });
+  }
 
-    initAnimation();
+  initAnimation();
 </script>
