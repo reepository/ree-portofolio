@@ -8,17 +8,78 @@ const { href = "/", label = "Back" } = Astro.props;
 ---
 
 <nav
+  data-project-back-nav
   aria-label="Project navigation"
-  class="fixed top-4 left-4 md:top-6 md:left-6 xl:top-6 xl:left-8 z-50"
+  class="fixed top-4 left-4 md:top-6 md:left-6 xl:top-6 xl:left-8 z-50 transition-[transform,opacity] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] data-[hidden=true]:-translate-y-[calc(100%+2rem)] data-[hidden=true]:opacity-0 data-[hidden=true]:pointer-events-none"
 >
   <a
     href={href}
+    data-project-back
     data-hover-scramble
     data-original-text={label}
     data-target-text={label}
     class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#FAFAFA]/90 backdrop-blur-sm font-pixels font-medium text-base leading-none text-gray-600 hover:text-blue-950 hover:border-gray-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
   >
-    <span aria-hidden="true">&larr;</span>
-    <span>{label}</span>
+    {label}
   </a>
 </nav>
+
+<script>
+  document
+    .querySelectorAll<HTMLAnchorElement>("[data-project-back]")
+    .forEach((link) => {
+      link.addEventListener("click", (event) => {
+        if (
+          event.defaultPrevented ||
+          event.button !== 0 ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey
+        ) {
+          return;
+        }
+
+        const hasSameOriginReferrer =
+          Boolean(document.referrer) &&
+          new URL(document.referrer).origin === window.location.origin;
+
+        if (hasSameOriginReferrer && window.history.length > 1) {
+          event.preventDefault();
+          window.history.back();
+        }
+      });
+    });
+
+  const nav = document.querySelector<HTMLElement>("[data-project-back-nav]");
+  if (nav) {
+    let lastScrollY = window.scrollY;
+    const threshold = 8;
+
+    const setHidden = (hidden: boolean) => {
+      nav.dataset.hidden = String(hidden);
+    };
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        const currentY = Math.max(0, window.scrollY);
+        const delta = currentY - lastScrollY;
+
+        if (currentY <= 16) {
+          setHidden(false);
+          lastScrollY = currentY;
+          return;
+        }
+
+        if (Math.abs(delta) < threshold) return;
+
+        setHidden(delta > 0);
+        lastScrollY = currentY;
+      },
+      { passive: true },
+    );
+
+    nav.addEventListener("focusin", () => setHidden(false));
+  }
+</script>

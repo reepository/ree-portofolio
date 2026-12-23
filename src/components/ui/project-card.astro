@@ -23,10 +23,15 @@ const {
   imageClass,
   imageContainerClass,
   href,
+  ...rest
 } = Astro.props;
 ---
 
-<a href={href} class={cn("project-card group block h-max", className)}>
+<a
+  href={href}
+  class={cn("project-card group block h-max", className)}
+  {...rest}
+>
   <article>
     <div class="w-full space-y-2.5">
       <div

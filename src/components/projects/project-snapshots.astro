@@ -10,17 +10,25 @@ export interface SnapshotItem {
 interface Props {
   snapshots: SnapshotItem[];
   direction?: "left" | "right";
+  animateFirstItem?: boolean;
   id?: string;
   class?: string;
 }
 
-const { snapshots, direction = "left", id, class: className } = Astro.props;
+const {
+  snapshots,
+  direction = "left",
+  animateFirstItem = false,
+  id,
+  class: className,
+} = Astro.props;
 ---
 
 <section
   id={id}
   data-snapshot-carousel
   data-direction={direction}
+  data-animate-first={animateFirstItem ? "true" : "false"}
   class={cn(
     "relative w-full bg-[#FAFAFA] py-12 px-4 md:px-6 xl:p-0 xl:h-dvh xl:overflow-hidden",
     className,
@@ -34,19 +42,17 @@ const { snapshots, direction = "left", id, class: className } = Astro.props;
       data-snapshot-track
       class="grid grid-cols-1 gap-8 md:gap-12 xl:flex xl:flex-nowrap xl:items-center xl:h-full xl:w-max xl:gap-8 xl:py-8 xl:px-8 will-change-transform"
     >
-      {
-        snapshots.map((snapshot) => (
-          <figure class="w-full xl:w-auto xl:h-full xl:shrink-0 flex items-center justify-center">
-            <Image
-              src={snapshot.src}
-              alt={snapshot.alt}
-              class="w-full h-auto xl:h-full xl:w-auto xl:max-w-none block object-contain"
-              loading="eager"
-              decoding="async"
-            />
-          </figure>
-        ))
-      }
+      {snapshots.map((snapshot) => (
+        <figure class="w-full xl:w-auto xl:h-full xl:shrink-0 flex items-center justify-center">
+          <Image
+            src={snapshot.src}
+            alt={snapshot.alt}
+            class="w-full h-auto xl:h-full xl:w-auto xl:max-w-none block object-contain"
+            loading="eager"
+            decoding="async"
+          />
+        </figure>
+      ))}
     </div>
   </div>
 </section>
@@ -98,6 +104,40 @@ const { snapshots, direction = "left", id, class: className } = Astro.props;
         const direction =
           section.dataset.direction === "right" ? "right" : "left";
 
+        if (section.dataset.animateFirst === "true") {
+          const firstItem = track.querySelector<HTMLElement>("figure");
+          if (firstItem) {
+            const flyInTween = gsap.fromTo(
+              firstItem,
+              {
+                y: 100,
+                autoAlpha: 0,
+                filter: "blur(8px)",
+              },
+              {
+                y: 0,
+                autoAlpha: 1,
+                filter: "blur(0px)",
+                duration: 0.8,
+                ease: "power3.out",
+                onComplete: () => {
+                  section.dataset.animateFirst = "done";
+                  gsap.set(firstItem, {
+                    clearProps: "transform,opacity,visibility,filter",
+                  });
+                },
+                scrollTrigger: {
+                  trigger: section,
+                  start: "top 85%",
+                  once: true,
+                },
+              },
+            );
+
+            tweens.push(flyInTween);
+          }
+        }
+
         const getMaxShift = () =>
           Math.max(0, track.scrollWidth - viewport.clientWidth);
 
@@ -139,7 +179,14 @@ const { snapshots, direction = "left", id, class: className } = Astro.props;
           const track = section.querySelector<HTMLElement>(
             "[data-snapshot-track]",
           );
-          if (track) gsap.set(track, { clearProps: "transform" });
+          if (track) {
+            gsap.set(track, { clearProps: "transform" });
+            const firstItem = track.querySelector<HTMLElement>("figure");
+            if (firstItem)
+              gsap.set(firstItem, {
+                clearProps: "transform,opacity,visibility,filter",
+              });
+          }
         });
       };
     });
@@ -147,3 +194,16 @@ const { snapshots, direction = "left", id, class: className } = Astro.props;
 
   initSnapshotCarousels();
 </script>
+
+<style>
+  @media (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
+    [data-snapshot-carousel][data-animate-first="true"]
+      [data-snapshot-track]
+      > figure:first-child {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(100px);
+      filter: blur(8px);
+    }
+  }
+</style>
