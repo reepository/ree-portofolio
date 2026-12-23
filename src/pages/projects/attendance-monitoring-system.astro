@@ -1,0 +1,80 @@
+---
+import Layout from "@/layouts/ProjectDetailLayout.astro";
+import HoverScrambleText from "@/components/animation/hover-scramble-text.astro";
+import ProjectBackNav from "@/components/projects/project-back-nav.astro";
+import ProjectSnapshots, {
+  type SnapshotItem,
+} from "@/components/projects/project-snapshots.astro";
+import ProjectAbout, {
+  type ProjectMetaItem,
+} from "@/components/projects/project-about.astro";
+
+import desktop1 from "@/assets/images/snapshots/attend/snapshot - attend - desktop - 1.png";
+import desktop2 from "@/assets/images/snapshots/attend/snapshot - attend - desktop - 2.png";
+import desktop3 from "@/assets/images/snapshots/attend/snapshot - attend - desktop - 3.png";
+import desktop4 from "@/assets/images/snapshots/attend/snapshot - attend - desktop - 4.png";
+import desktop5 from "@/assets/images/snapshots/attend/snapshot - attend - desktop - 5.png";
+import mobile1 from "@/assets/images/snapshots/attend/snapshot -attend - mobile - 1.png";
+
+const primarySnapshots: SnapshotItem[] = [
+  { src: desktop1, alt: "Attend desktop dashboard overview 1" },
+  { src: mobile1, alt: "Attend mobile check-in interface view 1" },
+  { src: desktop2, alt: "Attend desktop dashboard overview 2" },
+];
+
+const secondarySnapshots: SnapshotItem[] = [
+  { src: desktop3, alt: "Attend desktop schedule and attendance view 3" },
+  { src: desktop4, alt: "Attend desktop analytics and payroll view 4" },
+  { src: desktop5, alt: "Attend desktop administration view 5" },
+];
+
+const projectMeta: ProjectMetaItem[] = [
+  { label: "Type", value: "Open Source" },
+  { label: "Role", value: "Full-Stack Developer" },
+  { label: "Year", value: "2026" },
+];
+---
+
+<Layout
+  title="Ree - Attend | Face-Recognition & Geofenced Attendance App"
+  description="Attend is a lightweight, open-source employee face-recognition and geofenced attendance platform with browser-side anti-spoofing, offline kiosk PWA support, scheduling, and payroll reporting."
+>
+  <ProjectBackNav href="/" label="Back" />
+
+  <main class="bg-[#FAFAFA]">
+    <ProjectSnapshots
+      id="attend-snapshots-primary"
+      snapshots={primarySnapshots}
+      direction="left"
+      animateFirstItem
+    />
+
+    <ProjectAbout
+      id="attend-about"
+      title="Open-source face-recognition and geofenced employee attendance"
+      summary="Attend is a lightweight, zero-operational-cost employee attendance platform built with Next.js 16, React 19, Drizzle ORM, and PostgreSQL (Neon). It runs hands-free face recognition, liveness, and anti-spoofing directly in the browser via WASM/WebGL with AES-256-GCM encrypted embeddings, pairs an offline-resilient IndexedDB kiosk PWA with geofencing and IP allowlists, and includes weekly shift matrices, employee self-service portals, payroll exports, and a full audit trail."
+      meta={projectMeta}
+    >
+      <div class="pt-2">
+        <a
+          href="https://github.com/reepository/attend-app"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 font-pixels text-base font-medium text-blue-950 hover:opacity-70 transition-opacity"
+        >
+          <span>View Repository</span>
+          <span aria-hidden="true">&nearr;</span>
+        </a>
+      </div>
+    </ProjectAbout>
+
+    <ProjectSnapshots
+      id="attend-snapshots-secondary"
+      snapshots={secondarySnapshots}
+      direction="right"
+    />
+  </main>
+
+  <HoverScrambleText />
+</Layout>
+
