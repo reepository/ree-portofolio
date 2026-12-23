@@ -27,7 +27,10 @@ const { leftLabel, title, contentClass } = Astro.props;
         {title}
       </h3>
 
-      <button data-qlf-button class="w-5 h-5 grid place-items-center relative">
+      <button
+        data-qlf-button
+        class="w-5 h-5 grid place-items-center relative cursor-pointer"
+      >
         <span class="block w-5 h-0.5 bg-blue-950"></span>
         <span class="group-data-[expanded='true']:rotate-90 transition-transform block w-5 h-0.5 bg-blue-950 absolute top-1/2 -translate-x-1/2 left-1/2 -translate-y-1/2"></span>
         <span class="sr-only">Toggle content</span>

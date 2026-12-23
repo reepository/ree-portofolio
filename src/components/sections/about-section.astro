@@ -1,6 +1,9 @@
-<section id="about-section" class="bg-[#FAFAFA] pt-21.5 pb-10 xl:pt-25">
-  <div class="2xl:max-w-[1680px] px-4 md:px-6 xl:px-8 mx-auto w-full flex flex-col gap-16 relative">
-    <div class="flex flex-col xl:grid xl:grid-cols-16 gap-5 relative z-10 flex-1">
+<section
+  id="about-section"
+  class="bg-[#FAFAFA] py-21.5 xl:py-25 xl:h-dvh xl:flex xl:flex-col"
+>
+  <div class="2xl:max-w-[1680px] px-4 md:px-6 xl:px-8 mx-auto w-full flex flex-col gap-16 relative xl:flex-1 xl:min-h-0">
+    <div class="flex flex-col xl:grid xl:grid-cols-16 gap-5 relative z-10 flex-1 xl:min-h-0">
       <div class="col-span-3">
         <span
           data-hover-scramble
@@ -12,10 +15,13 @@
         </span>
       </div>
 
-      <div class="col-span-9 col-start-8 row-start-1 space-y-4">
+      <div
+        id="about-title-container"
+        class="col-span-9 col-start-8 row-start-1 xl:h-full xl:min-h-0 xl:flex xl:items-center xl:overflow-hidden"
+      >
         <h2
           id="about-title"
-          class="sticky top-0 text-2xl md:text-3xl xl:text-5xl leading-9 md:leading-11 xl:leading-14 2xl:leading-18 tracking-tighter font-medium text-blue-950"
+          class="w-full wrap-break-word text-2xl md:text-3xl leading-9 md:leading-11 xl:leading-[1.3] 2xl:leading-18 tracking-tighter font-medium text-blue-950"
         >
           Bahri is a Frontend Developer specializing in scalable, accessible web
           applications built with React.js, Next.js, Astro, and WordPress.
@@ -28,19 +34,84 @@
   </div>
 </section>
 
+<style>
+  @media (min-width: 1280px) {
+    #about-title {
+      text-box-trim: trim-both;
+      text-box-edge: cap alphabetic;
+      text-wrap: pretty;
+    }
+  }
+</style>
+
 <script>
   import { gsap, SplitText } from "@/libs/gsap";
 
   function initAnimation() {
-    const sectionContainer = document.querySelector("#about-section");
-    const sectionTitle = document.querySelector("#about-title");
+    const sectionContainer =
+      document.querySelector<HTMLElement>("#about-section");
+    const titleContainer = document.querySelector<HTMLElement>(
+      "#about-title-container",
+    );
+    const sectionTitle = document.querySelector<HTMLElement>("#about-title");
+
+    if (!sectionContainer || !titleContainer || !sectionTitle) return;
+
+    const minPx = 12;
+    const maxPx = 200;
 
     const mm = gsap.matchMedia();
-    mm.add("(min-width:1280px)", () => {
+    mm.add("(min-width: 1280px)", () => {
+      let rafId = 0;
+      let active = true;
+
+      const fit = () => {
+        if (!active) return;
+
+        const targetHeight = titleContainer.clientHeight;
+        const targetWidth = titleContainer.clientWidth;
+        if (targetHeight <= 0 || targetWidth <= 0) return;
+
+        let low = minPx;
+        let high = maxPx;
+        let best = minPx;
+
+        for (let i = 0; i < 12; i++) {
+          const mid = (low + high) / 2;
+          sectionTitle.style.fontSize = `${mid}px`;
+
+          const rect = sectionTitle.getBoundingClientRect();
+          const fitsHeight = rect.height <= targetHeight + 0.5;
+          const fitsWidth = sectionTitle.scrollWidth <= targetWidth + 0.5;
+
+          if (fitsHeight && fitsWidth) {
+            best = mid;
+            low = mid;
+          } else {
+            high = mid;
+          }
+        }
+
+        sectionTitle.style.fontSize = `${Math.floor(best * 10) / 10}px`;
+      };
+
+      const scheduleFit = () => {
+        if (!active) return;
+        cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(fit);
+      };
+
+      fit();
+
       const sectionTitleSplit = new SplitText(sectionTitle, {
         type: "words",
         wordsClass: "opacity-10",
       });
+
+      document.fonts?.ready.then(scheduleFit);
+
+      const observer = new ResizeObserver(scheduleFit);
+      observer.observe(titleContainer);
 
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -63,6 +134,14 @@
         },
         0.1,
       );
+
+      return () => {
+        active = false;
+        cancelAnimationFrame(rafId);
+        observer.disconnect();
+        sectionTitleSplit.revert();
+        sectionTitle.style.fontSize = "";
+      };
     });
   }
 

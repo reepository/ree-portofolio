@@ -10,7 +10,7 @@ import Accordion from "../ui/accordion.astro";
         title="Work Experience"
         contentClass="max-w-full"
       >
-        <ul class="max-w-xl">
+        <ul class="max-w-full">
           {[
             "Frontend Developer Intern at Urbansolv. — Bandung, Indonesia (Sep 2026 - Present)",
             "WordPress Developer Intern at PT Nusa Putra Global — Sukabumi, Indonesia (Feb 2025 - Jul 2025)",
@@ -20,19 +20,19 @@ import Accordion from "../ui/accordion.astro";
         </ul>
       </Accordion>
 
-      <Accordion
-        leftLabel="02"
-        title="Education"
-        contentClass="max-w-full"
-      >
-        <ul class="max-w-xl">
-          {[
-            "Bachelor in Computer Science at Nusa Putra University — GPA 3.71 (Sep 2022 - Aug 2026)",
-            "Relevant Coursework: Software Engineering, Human-Computer Interaction, Software Design, Platform-Based Programming, Algorithms and Data Structures, Object-Oriented Programming",
-          ].map((item) => (
-            <li class="py-1">{item}</li>
-          ))}
-        </ul>
+      <Accordion leftLabel="02" title="Education" contentClass="max-w-full">
+        <div>
+          <p>
+            Bachelor in Computer Science at Nusa Putra University — GPA 3.71
+            (Sep 2022 - Aug 2026)
+          </p>
+
+          <p class="opacity-60 text-sm">
+            Relevant Coursework: Software Engineering, Human-Computer
+            Interaction, Software Design, Platform-Based Programming, Algorithms
+            and Data Structures, Object-Oriented Programming
+          </p>
+        </div>
       </Accordion>
 
       <Accordion
@@ -40,7 +40,7 @@ import Accordion from "../ui/accordion.astro";
         title="Certifications"
         contentClass="max-w-full"
       >
-        <ul class="max-w-xl">
+        <ul class="max-w-full">
           {[
             "IT Specialist in Software Development from Certiport (Oct 2026) — Core Programming Concepts, Software Development Principles, Object-Oriented Programming, Web Applications, and Databases",
           ].map((item) => (
@@ -49,12 +49,8 @@ import Accordion from "../ui/accordion.astro";
         </ul>
       </Accordion>
 
-      <Accordion
-        leftLabel="04"
-        title="Awards"
-        contentClass="max-w-full"
-      >
-        <ul class="max-w-xl">
+      <Accordion leftLabel="04" title="Awards" contentClass="max-w-full">
+        <ul class="max-w-full">
           {[
             "Hoax-Free Election Hackathon (UNESCO & Nakara Foundation) 2023 — Awarded 2nd Place",
             "Bangkit 2024 Batch 7 — Selected as Best Cohort Capstone Project Presenter",
@@ -69,7 +65,7 @@ import Accordion from "../ui/accordion.astro";
         title="Technical Skills"
         contentClass="max-w-full"
       >
-        <ul class="max-w-xl">
+        <ul class="max-w-full">
           {[
             "Frontend & UI: React.js, Next.js, Astro, TypeScript, Tailwind CSS, GSAP, Three.js, WordPress, and Elementor",
             "Data & GIS: Web GIS, MQTT, and Neon Database",
@@ -83,7 +79,7 @@ import Accordion from "../ui/accordion.astro";
       </Accordion>
 
       <Accordion leftLabel="06" title="Soft Skills" contentClass="max-w-full">
-        <ul class="max-w-xl">
+        <ul class="max-w-full">
           {[
             "Fluent in English for technical communication, documentation, and cross-functional collaboration",
             "Experienced in coordinating with backend, sysops, and cross-functional teams to integrate APIs and ship scalable platforms",

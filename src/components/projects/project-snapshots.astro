@@ -1,0 +1,149 @@
+---
+import { Image } from "astro:assets";
+import { cn } from "@/libs/utils";
+
+export interface SnapshotItem {
+  src: ImageMetadata;
+  alt: string;
+}
+
+interface Props {
+  snapshots: SnapshotItem[];
+  direction?: "left" | "right";
+  id?: string;
+  class?: string;
+}
+
+const { snapshots, direction = "left", id, class: className } = Astro.props;
+---
+
+<section
+  id={id}
+  data-snapshot-carousel
+  data-direction={direction}
+  class={cn(
+    "relative w-full bg-[#FAFAFA] py-12 px-4 md:px-6 xl:p-0 xl:h-dvh xl:overflow-hidden",
+    className,
+  )}
+>
+  <div
+    data-snapshot-viewport
+    class="w-full xl:h-full xl:overflow-hidden xl:flex xl:items-center"
+  >
+    <div
+      data-snapshot-track
+      class="grid grid-cols-1 gap-8 md:gap-12 xl:flex xl:flex-nowrap xl:items-center xl:h-full xl:w-max xl:gap-8 xl:py-8 xl:px-8 will-change-transform"
+    >
+      {
+        snapshots.map((snapshot) => (
+          <figure class="w-full xl:w-auto xl:h-full xl:shrink-0 flex items-center justify-center">
+            <Image
+              src={snapshot.src}
+              alt={snapshot.alt}
+              class="w-full h-auto xl:h-full xl:w-auto xl:max-w-none block object-contain"
+              loading="eager"
+              decoding="async"
+            />
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap, ScrollTrigger } from "@/libs/gsap";
+
+  function initSnapshotCarousels() {
+    const sections = document.querySelectorAll<HTMLElement>(
+      "[data-snapshot-carousel]",
+    );
+    if (!sections.length) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    );
+
+    const mm = gsap.matchMedia();
+
+    mm.add("(min-width: 1280px)", () => {
+      if (prefersReducedMotion.matches) {
+        sections.forEach((section) => {
+          const viewport = section.querySelector<HTMLElement>(
+            "[data-snapshot-viewport]",
+          );
+          if (viewport) viewport.style.overflowX = "auto";
+        });
+        return () => {
+          sections.forEach((section) => {
+            const viewport = section.querySelector<HTMLElement>(
+              "[data-snapshot-viewport]",
+            );
+            if (viewport) viewport.style.overflowX = "";
+          });
+        };
+      }
+
+      const tweens: gsap.core.Tween[] = [];
+
+      sections.forEach((section) => {
+        const viewport = section.querySelector<HTMLElement>(
+          "[data-snapshot-viewport]",
+        );
+        const track = section.querySelector<HTMLElement>(
+          "[data-snapshot-track]",
+        );
+        if (!viewport || !track) return;
+
+        const direction =
+          section.dataset.direction === "right" ? "right" : "left";
+
+        const getMaxShift = () =>
+          Math.max(0, track.scrollWidth - viewport.clientWidth);
+
+        const fromX = () => (direction === "right" ? -getMaxShift() : 0);
+        const toX = () => (direction === "right" ? 0 : -getMaxShift());
+
+        const tween = gsap.fromTo(
+          track,
+          { x: fromX },
+          {
+            x: toX,
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              start: "top top",
+              end: () =>
+                `+=${Math.max(getMaxShift(), window.innerHeight * 0.5)}`,
+              pin: true,
+              scrub: 1,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+            },
+          },
+        );
+
+        tweens.push(tween);
+      });
+
+      const handleLoad = () => ScrollTrigger.refresh();
+      window.addEventListener("load", handleLoad);
+
+      return () => {
+        window.removeEventListener("load", handleLoad);
+        tweens.forEach((t) => {
+          t.scrollTrigger?.kill();
+          t.kill();
+        });
+        sections.forEach((section) => {
+          const track = section.querySelector<HTMLElement>(
+            "[data-snapshot-track]",
+          );
+          if (track) gsap.set(track, { clearProps: "transform" });
+        });
+      };
+    });
+  }
+
+  initSnapshotCarousels();
+</script>

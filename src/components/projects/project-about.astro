@@ -1,0 +1,82 @@
+---
+import { Image } from "astro:assets";
+import { cn } from "@/libs/utils";
+import projectSectionPatternImage from "@/assets/images/project-section-pattern.png";
+
+export interface ProjectMetaItem {
+  label: string;
+  value: string;
+}
+
+interface Props {
+  label?: string;
+  title: string;
+  summary: string;
+  meta?: ProjectMetaItem[];
+  id?: string;
+  class?: string;
+}
+
+const {
+  label = "About",
+  title,
+  summary,
+  meta = [],
+  id = "project-about",
+  class: className,
+} = Astro.props;
+---
+
+<section
+  id={id}
+  class={cn("relative bg-[#FAFAFA] py-10 xl:py-18 overflow-x-clip", className)}
+>
+  <Image
+    src={projectSectionPatternImage}
+    alt=""
+    aria-hidden="true"
+    class="absolute inset-y-0 left-0 h-full w-auto pointer-events-none select-none"
+  />
+
+  <div class="2xl:max-w-[1680px] px-4 md:px-6 xl:px-8 mx-auto w-full relative z-10">
+    <div class="flex flex-col xl:grid xl:grid-cols-16 gap-6 xl:gap-5">
+      <div class="xl:col-span-3">
+        <span
+          data-hover-scramble
+          data-original-text={label}
+          data-target-text={label}
+          class="font-pixels text-xl text-gray-400 tracking-tight font-medium"
+        >
+          {label}
+        </span>
+      </div>
+
+      <div class="xl:col-span-9 xl:col-start-8 space-y-6">
+        <h1 class="text-2xl md:text-3xl xl:text-4xl leading-9 md:leading-11 xl:leading-12 tracking-tight font-medium text-blue-950 text-balance">
+          {title}
+        </h1>
+
+        <p class="text-gray-500 text-lg xl:text-xl leading-7 xl:leading-8">
+          {summary}
+        </p>
+
+        {meta.length > 0 && (
+          <dl class="grid grid-cols-2 xl:grid-cols-3 gap-10 pt-4">
+            {meta.map((item) => (
+              <div class="space-y-1">
+                <dt class="font-pixels text-sm leading-5 text-gray-400 font-medium">
+                  {item.label}
+                </dt>
+                <dd class="text-base leading-6 font-medium text-blue-950">
+                  {item.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
+
+        <slot />
+      </div>
+    </div>
+  </div>
+</section>

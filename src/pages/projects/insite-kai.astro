@@ -1,0 +1,70 @@
+---
+import Layout from "@/layouts/ProjectDetailLayout.astro";
+import HoverScrambleText from "@/components/animation/hover-scramble-text.astro";
+import ProjectBackNav from "@/components/projects/project-back-nav.astro";
+import ProjectSnapshots, {
+  type SnapshotItem,
+} from "@/components/projects/project-snapshots.astro";
+import ProjectAbout, {
+  type ProjectMetaItem,
+} from "@/components/projects/project-about.astro";
+
+import desktop1 from "@/assets/images/snapshots/kai/snapshot - kai - desktop - 1.png";
+import desktop2 from "@/assets/images/snapshots/kai/snapshot - kai - desktop - 2.png";
+import desktop3 from "@/assets/images/snapshots/kai/snapshot - kai - desktop - 3.png";
+import desktop4 from "@/assets/images/snapshots/kai/snapshot - kai - desktop - 4.png";
+import mobile1 from "@/assets/images/snapshots/kai/snapshot - kai - mobile - 1.png";
+import mobile2 from "@/assets/images/snapshots/kai/snapshot - kai - mobile - 2.png";
+import mobile3 from "@/assets/images/snapshots/kai/snapshot - kai - mobile - 3.png";
+import mobile4 from "@/assets/images/snapshots/kai/snapshot - kai - mobile - 4.png";
+
+const primarySnapshots: SnapshotItem[] = [
+  { src: desktop1, alt: "Insite KAI desktop interface overview 1" },
+  { src: mobile1, alt: "Insite KAI mobile interface view 1" },
+  { src: mobile2, alt: "Insite KAI mobile interface view 2" },
+  { src: desktop2, alt: "Insite KAI desktop interface overview 2" },
+];
+
+const secondarySnapshots: SnapshotItem[] = [
+  { src: mobile3, alt: "Insite KAI mobile interface view 3" },
+  { src: desktop3, alt: "Insite KAI desktop interface overview 3" },
+  { src: mobile4, alt: "Insite KAI mobile interface view 4" },
+  { src: desktop4, alt: "Insite KAI desktop interface overview 4" },
+];
+
+const projectMeta: ProjectMetaItem[] = [
+  { label: "Client", value: "PT Kereta Api Indonesia (Persero)" },
+  { label: "Role", value: "Frontend Developer" },
+  { label: "Year", value: "2026" },
+];
+---
+
+<Layout
+  title="Ree - Insite KAI | Geospatial Intelligence Platform"
+  description="Insite is a geospatial intelligence and commercial asset decision-support platform developed by UrbanSolv for PT Kereta Api Indonesia (Persero)."
+>
+  <ProjectBackNav href="/" label="Back" />
+
+  <main class="bg-[#FAFAFA]">
+    <ProjectSnapshots
+      id="insite-snapshots-primary"
+      snapshots={primarySnapshots}
+      direction="left"
+    />
+
+    <ProjectAbout
+      id="insite-about"
+      title="Geospatial intelligence for PT KAI railway land assets"
+      summary="Insite is a geospatial intelligence and commercial asset decision-support platform developed by UrbanSolv for PT Kereta Api Indonesia (Persero) (KAI). It combines spatial analytics, regulatory zoning compliance checks, multi-criteria decision analysis (MCDA), and competitor mapping to evaluate the commercial potential of railway land assets across Bandung, Bukittinggi, and Malang."
+      meta={projectMeta}
+    />
+
+    <ProjectSnapshots
+      id="insite-snapshots-secondary"
+      snapshots={secondarySnapshots}
+      direction="right"
+    />
+  </main>
+
+  <HoverScrambleText />
+</Layout>
