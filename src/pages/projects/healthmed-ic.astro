@@ -1,22 +1,79 @@
 ---
-import Layout from "@/layouts/Layout.astro";
+import Layout from "@/layouts/ProjectDetailLayout.astro";
 import HoverScrambleText from "@/components/animation/hover-scramble-text.astro";
+import ProjectBackNav from "@/components/projects/project-back-nav.astro";
+import ProjectSnapshots, {
+  type SnapshotItem,
+} from "@/components/projects/project-snapshots.astro";
+import ProjectAbout, {
+  type ProjectMetaItem,
+} from "@/components/projects/project-about.astro";
+
+import desktop1 from "@/assets/images/snapshots/healthmed/snapshot - healthmed - desktop - 1.png";
+import desktop2 from "@/assets/images/snapshots/healthmed/snapshot - healthmed - desktop - 2.png";
+import desktop3 from "@/assets/images/snapshots/healthmed/snapshot - healthmed - desktop - 3.png";
+import desktop4 from "@/assets/images/snapshots/healthmed/snapshot - healthmed - desktop - 4.png";
+import mobile1 from "@/assets/images/snapshots/healthmed/snapshot - healthmed - mobile - 1.png";
+import mobile2 from "@/assets/images/snapshots/healthmed/snapshot - healthmed - mobile - 2.png";
+
+const primarySnapshots: SnapshotItem[] = [
+  { src: desktop1, alt: "Healthmed-IC desktop landing page overview 1" },
+  { src: mobile1, alt: "Healthmed-IC mobile interface view 1" },
+  { src: desktop2, alt: "Healthmed-IC desktop conference information view 2" },
+];
+
+const secondarySnapshots: SnapshotItem[] = [
+  { src: desktop3, alt: "Healthmed-IC desktop speakers and schedule view 3" },
+  { src: mobile2, alt: "Healthmed-IC mobile interface view 2" },
+  { src: desktop4, alt: "Healthmed-IC desktop registration and details view 4" },
+];
+
+const projectMeta: ProjectMetaItem[] = [
+  { label: "Client", value: "Institut Guna Bangsa" },
+  { label: "Role", value: "Frontend Developer" },
+  { label: "Year", value: "2026" },
+];
 ---
 
-<Layout title="Project PT Sari Alam HR and Attendance System">
-    <main class="bg-[#FAFAFA]">
-        <div class="w-full max-w-[1680px] py-21.5 xl:py-25">
-            <div class="flex flex-col gap-16 xl:gap-4 xl:grid xl:grid-cols-16">
-                <aside class="xl:col-span-5">
-                    <a href="/">Back</a>
-                </aside>
+<Layout
+  title="Ree - Healthmed-IC 2026 | International Conference Website"
+  description="Official conference website for HEALTHMED-IC 2026 (Healthcare Excellence and Advancements in Life Treatment & Human Medicine), hosted by Institut Guna Bangsa in Istanbul, Turkey."
+>
+  <ProjectBackNav href="/" label="Back" />
 
-                <section class="xl:col-span-9 col-start-8">
-                    <h1>Project title here</h1>
-                </section>
-            </div>
-        </div>
-    </main>
+  <main class="bg-[#FAFAFA]">
+    <ProjectSnapshots
+      id="healthmed-snapshots-primary"
+      snapshots={primarySnapshots}
+      direction="left"
+      animateFirstItem
+    />
 
-    <HoverScrambleText />
+    <ProjectAbout
+      id="healthmed-about"
+      title="International conference portal for HEALTHMED-IC 2026"
+      summary="Official web portal for HEALTHMED-IC 2026 (Healthcare Excellence and Advancements in Life Treatment & Human Medicine – International Conference), hosted by Institut Guna Bangsa Yogyakarta in collaboration with Istanbul Gelisim University, Turkey. Designed as a responsive, accessible conference hub presenting event themes, keynote speakers, schedules, submission guidelines, and online registration for global academic and healthcare participants."
+      meta={projectMeta}
+    >
+      <div class="pt-2">
+        <a
+          href="https://conferences.gunabangsa.ac.id/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 font-pixels text-base font-medium text-blue-950 hover:opacity-70 transition-opacity"
+        >
+          <span>Visit Website</span>
+          <span aria-hidden="true">&nearr;</span>
+        </a>
+      </div>
+    </ProjectAbout>
+
+    <ProjectSnapshots
+      id="healthmed-snapshots-secondary"
+      snapshots={secondarySnapshots}
+      direction="right"
+    />
+  </main>
+
+  <HoverScrambleText />
 </Layout>
