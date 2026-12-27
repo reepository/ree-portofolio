@@ -1,0 +1,78 @@
+---
+import Layout from "@/layouts/ProjectDetailLayout.astro";
+import HoverScrambleText from "@/components/animation/hover-scramble-text.astro";
+import ProjectBackNav from "@/components/projects/project-back-nav.astro";
+import ProjectSnapshots, {
+  type SnapshotItem,
+} from "@/components/projects/project-snapshots.astro";
+import ProjectAbout, {
+  type ProjectMetaItem,
+} from "@/components/projects/project-about.astro";
+
+import desktop1 from "@/assets/images/snapshots/compgineer/snapshot - compgineer - desktop - 1.png";
+import desktop2 from "@/assets/images/snapshots/compgineer/snapshot - compgineer - desktop - 2.png";
+import desktop3 from "@/assets/images/snapshots/compgineer/snapshot - compgineer - desktop - 3.png";
+import mobile1 from "@/assets/images/snapshots/compgineer/snapshot - compgineer - mobile - 1.png";
+import mobile2 from "@/assets/images/snapshots/compgineer/snapshot - compgineer - mobile - 2.png";
+
+const primarySnapshots: SnapshotItem[] = [
+  { src: mobile1, alt: "Compgineer 2026 mobile interface view 1" },
+  { src: desktop1, alt: "Compgineer 2026 desktop landing page overview 1" },
+  { src: mobile2, alt: "Compgineer 2026 mobile interface view 2" },
+];
+
+const secondarySnapshots: SnapshotItem[] = [
+  { src: desktop2, alt: "Compgineer 2026 desktop conference details view 2" },
+  { src: desktop3, alt: "Compgineer 2026 desktop schedule and submission view 3" },
+];
+
+const projectMeta: ProjectMetaItem[] = [
+  { label: "Client", value: "Nusa Putra Global" },
+  { label: "Role", value: "Frontend Developer" },
+  { label: "Year", value: "2026" },
+];
+---
+
+<Layout
+  title="Ree - Compgineer 2026 | International Conference Website"
+  description="Official conference website for the Nutral Conference in Computer Science and Engineering (CompGineer 2026), focusing on Smart, Secure, and Green Technologies towards Sustainable Development Goals."
+>
+  <ProjectBackNav href="/" label="Back" />
+
+  <main class="bg-[#FAFAFA]">
+    <ProjectSnapshots
+      id="compgineer-snapshots-primary"
+      snapshots={primarySnapshots}
+      direction="left"
+      animateFirstItem
+    />
+
+    <ProjectAbout
+      id="compgineer-about"
+      title="International conference portal for CompGineer 2026"
+      summary="Official web portal for the Nutral Conference in Computer Science and Engineering (CompGineer 2026), centered on Smart, Secure, and Green Technologies towards Sustainable Development Goals. Built as a responsive, accessible conference hub showcasing event themes, keynote speakers, hybrid venue information in Lombok, paper submission guidelines, and registration details for international researchers and industry participants."
+      meta={projectMeta}
+    >
+      <div class="pt-2">
+        <a
+          href="https://compgineer.nutral.id/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 font-pixels text-base font-medium text-blue-950 hover:opacity-70 transition-opacity"
+        >
+          <span>Visit Website</span>
+          <span aria-hidden="true">&nearr;</span>
+        </a>
+      </div>
+    </ProjectAbout>
+
+    <ProjectSnapshots
+      id="compgineer-snapshots-secondary"
+      snapshots={secondarySnapshots}
+      direction="right"
+    />
+  </main>
+
+  <HoverScrambleText />
+</Layout>
+
