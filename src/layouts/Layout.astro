@@ -66,9 +66,13 @@ import Footer from "@/components/shared/footer.astro";
         <script>
             import { gsap, ScrollSmoother, ScrollTrigger } from "@/libs/gsap";
 
+            const SCROLL_STORAGE_PREFIX = "portfolio:scroll:";
+            const getScrollKey = () =>
+                `${SCROLL_STORAGE_PREFIX}${window.location.pathname}`;
+
             const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-            let smootherInstance: ScrollSmoother;
-            let resizeObserver: ResizeObserver;
+            let smootherInstance: ScrollSmoother | undefined;
+            let resizeObserver: ResizeObserver | undefined;
 
             function initSmoothScroll() {
                 const mm = gsap.matchMedia();
@@ -95,11 +99,50 @@ import Footer from "@/components/shared/footer.astro";
                     return () => {
                         if (resizeObserver) resizeObserver.disconnect();
                         if (smootherInstance) smootherInstance.kill();
+                        smootherInstance = undefined;
                     };
                 });
             }
 
+            function saveScrollPosition() {
+                const y = smootherInstance
+                    ? smootherInstance.scrollTop()
+                    : window.scrollY;
+                sessionStorage.setItem(getScrollKey(), String(y));
+            }
+
+            function restoreScrollPosition() {
+                const navEntry = performance.getEntriesByType("navigation")[0] as
+                    | PerformanceNavigationTiming
+                    | undefined;
+                if (navEntry?.type !== "back_forward") return;
+
+                const raw = sessionStorage.getItem(getScrollKey());
+                if (raw === null) return;
+                const targetY = Number(raw);
+                if (!Number.isFinite(targetY)) return;
+
+                const applyScroll = () => {
+                    ScrollTrigger.refresh();
+                    if (smootherInstance) {
+                        smootherInstance.scrollTop(targetY);
+                    } else {
+                        window.scrollTo({ top: targetY, behavior: "instant" });
+                    }
+                };
+
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(applyScroll);
+                });
+
+                if (document.readyState !== "complete") {
+                    window.addEventListener("load", applyScroll, { once: true });
+                }
+            }
+
             initSmoothScroll();
+            restoreScrollPosition();
+            window.addEventListener("pagehide", saveScrollPosition);
         </script>
         <style>
             body,

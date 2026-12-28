@@ -1,0 +1,70 @@
+---
+import Layout from "@/layouts/ProjectDetailLayout.astro";
+import HoverScrambleText from "@/components/animation/hover-scramble-text.astro";
+import ProjectBackNav from "@/components/projects/project-back-nav.astro";
+import ProjectSnapshots, {
+  type SnapshotItem,
+} from "@/components/projects/project-snapshots.astro";
+import ProjectAbout, {
+  type ProjectMetaItem,
+} from "@/components/projects/project-about.astro";
+
+import desktop1 from "@/assets/images/snapshots/light/snapshot - smartbuilding light - desktop - 1.png";
+import desktop2 from "@/assets/images/snapshots/light/snapshot - smartbuilding light - desktop - 2.png";
+import desktop3 from "@/assets/images/snapshots/light/snapshot - smartbuilding light - desktop - 3.png";
+import desktop4 from "@/assets/images/snapshots/light/snapshot - smartbuilding light - desktop - 4.png";
+import mobile1 from "@/assets/images/snapshots/light/snapshot -smartbuilding light - mobile - 1.png";
+import mobile2 from "@/assets/images/snapshots/light/snapshot -smartbuilding light - mobile - 2.png";
+import mobile3 from "@/assets/images/snapshots/light/snapshot -smartbuilding light - mobile - 3.png";
+
+const primarySnapshots: SnapshotItem[] = [
+  { src: desktop1, alt: "Smartbuilding Lighting desktop dashboard overview 1" },
+  { src: mobile1, alt: "Smartbuilding Lighting mobile interface view 1" },
+  { src: desktop2, alt: "Smartbuilding Lighting desktop dashboard overview 2" },
+  { src: desktop3, alt: "Smartbuilding Lighting desktop dashboard overview 3" },
+];
+
+const secondarySnapshots: SnapshotItem[] = [
+  { src: mobile2, alt: "Smartbuilding Lighting mobile interface view 2" },
+  { src: desktop4, alt: "Smartbuilding Lighting desktop dashboard overview 4" },
+  { src: mobile3, alt: "Smartbuilding Lighting mobile interface view 3" },
+];
+
+const projectMeta: ProjectMetaItem[] = [
+  { label: "Client", value: "SCCIC ITB" },
+  { label: "Role", value: "Frontend Developer" },
+  { label: "Year", value: "2026" },
+];
+---
+
+<Layout
+  title="Ree - Smartbuilding Lighting | ITB Innovation Park"
+  description="Real-time lighting monitoring and remote lamp control dashboard for Gedung 1 ITB Innovation Park, integrated with the BISMA Building Management System."
+>
+  <ProjectBackNav href="/" label="Back" />
+
+  <main class="bg-[#FAFAFA]">
+    <ProjectSnapshots
+      id="light-snapshots-primary"
+      snapshots={primarySnapshots}
+      direction="left"
+      animateFirstItem
+    />
+
+    <ProjectAbout
+      id="light-about"
+      title="Real-time lighting monitoring and control for ITB Innovation Park"
+      summary="Part of the Smart Building (Bangunan Gedung Cerdas) ecosystem for Gedung 1 ITB Innovation Park, built as an independent frontend within a unified four-domain architecture integrated into the BISMA Building Management System. The lighting platform enables building operators to monitor lighting conditions and data freshness in real time, control lamps remotely with device-level confirmation, and review historical trends, reports, and out-of-range alerts."
+      meta={projectMeta}
+    />
+
+    <ProjectSnapshots
+      id="light-snapshots-secondary"
+      snapshots={secondarySnapshots}
+      direction="right"
+    />
+  </main>
+
+  <HoverScrambleText />
+</Layout>
+
