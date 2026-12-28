@@ -13,12 +13,12 @@ import arrowDownImage from "@/assets/images/arrow-down.svg";
   id="hero-section"
   class="bg-linear-to-b from-[#0A66AC] to-[#21AFF3] bg-fixed overflow-hidden"
 >
-  <div class="h-dvh w-full max-h-192 xl:max-h-262.5 relative flex">
+  <div class="h-dvh w-full max-h-192 xl:max-h-270 relative flex">
     <div class="2xl:max-w-[1680px] mx-auto w-full pb-4 px-4 md:px-6 xl:px-8 relative flex-1 flex flex-col">
       <div class="flex flex-col xl:grid grid-cols-12 gap-6 md:gap-12 xl:gap-4 relative flex-1 pt-27.5 z-20">
         <div
           id="hero-arrow"
-          class="col-span-3 pt-3 opacity-100 xl:opacity-0 max-w-45 md:max-w-70 xl:max-w-full"
+          class="col-span-3 pt-3 opacity-100 xl:opacity-0 max-w-45 md:max-w-70 xl:max-w-full [@media(max-height:699px)]:hidden"
         >
           <Image
             src={arrowPatternImage}
@@ -87,7 +87,7 @@ import arrowDownImage from "@/assets/images/arrow-down.svg";
 
     <div
       id="hero-tree"
-      class="w-dvw overflow-hidden z-30 bottom-0 xl:translate-y-full absolute h-max"
+      class="w-dvw overflow-hidden z-30 bottom-0 xl:translate-y-full absolute h-max [@media(max-height:699px)]:hidden"
     >
       <div class="flex justify-center">
         <div class="h-75 w-[1837px] xl:h-103 xl:w-[2522px] shrink-0 relative">
